@@ -22,9 +22,9 @@
 #include <OpenDMCUFirm/source/custom.h>
 
 WUPS_PLUGIN_NAME("evWii-sharpen");
-WUPS_PLUGIN_DESCRIPTION("Patches to enhance the vWii mode (Custom D1SCL Scaler / Full RGB / 240p)");
+WUPS_PLUGIN_DESCRIPTION("Fork of evWii-mod with selectable 4-tap D1SCL TV scalers, Full RGB & 240p");
 WUPS_PLUGIN_VERSION("v1.0-sharpen");
-WUPS_PLUGIN_AUTHOR("GaryOderNichts, Masana (sharpen fork)");
+WUPS_PLUGIN_AUTHOR("lemmingfactory (credits: GaryOderNichts, Masana, Super64)");
 WUPS_PLUGIN_LICENSE("GPLv2");
 
 WUPS_USE_STORAGE("evWii-mod");
@@ -174,11 +174,11 @@ void Restore_vWii_RTC_CONTROL1(void)
 
 INITIALIZE_PLUGIN()
 {
-    WUPSConfigAPIOptionsV1 configOptions = {.name = "evWii-mod"};
+    WUPSConfigAPIOptionsV1 configOptions = {.name = "evWii-sharpen"};
     if (WUPSConfigAPI_Init(configOptions, ConfigMenuOpenedCallback, ConfigMenuClosedCallback) !=
         WUPSCONFIG_API_RESULT_SUCCESS)
     {
-        OSReport("evWii-mod: Failed to init config api\n");
+        OSReport("evWii-sharpen: Failed to init config api\n");
     }
 
     WUPSStorageAPI::GetOrStoreDefault("enable4sPower", enable4sPower, enable4sPower);
@@ -446,7 +446,7 @@ WUPSConfigAPICallbackStatus ConfigMenuOpenedCallback(WUPSConfigCategoryHandle ro
         root.add(std::move(scalerCat));
     }
     catch (std::exception& e) {
-        OSReport("evWii-mod: Creating config menu failed: %s\n", e.what());
+        OSReport("evWii-sharpen: Creating config menu failed: %s\n", e.what());
         return WUPSCONFIG_API_CALLBACK_RESULT_ERROR;
     }
 
@@ -473,7 +473,7 @@ static std::string GenerateCustomDMCUOptionsBlock(const uint8_t* fwData, uint32_
     std::string magic = string_format("\n@3500 %02X %02X", CUSTOM_MAGIC >> 8, CUSTOM_MAGIC & 0xff);
     std::string_view fwView(reinterpret_cast<const char*>(fwData), fwSize);
     if (fwView.find(magic) == std::string_view::npos) {
-        OSReport("evWii-mod: Bundled firmware has no @3500 custom block, skipping options\n");
+        OSReport("evWii-sharpen: Bundled firmware has no @3500 custom block, skipping options\n");
         return "";
     }
 
@@ -562,7 +562,7 @@ DECL_FUNCTION(MCPError, MCP_CompatLoadAVFile, int32_t handle, void *ptr, uint32_
     if (dmcuSource == DMCUSource::SDCard) {
         FILE* f = fopen("/vol/external01/wiiu/dmcu.d.hex", "rb");
         if (!f) {
-            OSFatal("evWii-mod: Cannot load wiiu/dmcu.d.hex from SD Card");
+            OSFatal("evWii-sharpen: Cannot load wiiu/dmcu.d.hex from SD Card");
             return static_cast<MCPError>(-1);
         }
 
