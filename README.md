@@ -2,7 +2,7 @@
 
 An Aroma plugin fork for the Nintendo Wii U that adds hardware-verified 4-tap `D1SCL` TV scaling filters to virtual Wii (vWii) mode alongside Full RGB range and 240p/288p progressive support.
 
-Built upon **[GaryOderNichts](https://github.com)**'s [evWii](https://github.com) & [OpenDMCUFirm](https://github.com), **[Masana](https://github.com)**'s `evWii-mod`, and `D1SCL` TV hardware scaler coefficient techniques from **[Super64 (BatMANe-Super64)](https://github.com)**'s [QuickResolution](https://github.com).
+Built upon **[GaryOderNichts](https://github.com/GaryOderNichts)**'s [evWii](https://github.com/GaryOderNichts/evwii) & [OpenDMCUFirm](https://github.com/GaryOderNichts/OpenDMCUFirm), **[Masana](https://github.com/Masana1)**'s `evWii-mod`, and `D1SCL` TV hardware scaler coefficient techniques from **[Super64 (BatMANe-Super64)](https://github.com/BatMANe-Super64)**'s [QuickResolution](https://github.com/BatMANe-Super64/-QuickResolution).
 
 ## Features
 
@@ -19,7 +19,7 @@ Built upon **[GaryOderNichts](https://github.com)**'s [evWii](https://github.com
 
 ## Installation
 
-1. Download `evwii-sharpen.wps` from the [Releases](../../releases) page.
+1. Download `evwii-sharpen.wps` from the [Releases](https://github.com/lemmingfactory/evWii-sharpen/releases) page.
 2. Copy `evwii-sharpen.wps` to your SD card at:
    ```text
    sd:/wiiu/environments/aroma/plugins/evwii-sharpen.wps
@@ -46,10 +46,10 @@ docker run --rm -v "\${PWD}:/src" -w /src garyodernichts/dmcubuilder make CUSTOM
 
 ## Credits & Special Thanks
 
-- **[GaryOderNichts](https://github.com)** — Original creator of [evWii](https://github.com) and [OpenDMCUFirm](https://github.com).
-- **[Masana](https://github.com)** — Creator of `evWii-mod` (Full RGB & 240p integration).
-- **[Super64 (BatMANe-Super64)](https://github.com)** — `D1SCL` TV hardware scaler coefficient work in [QuickResolution](https://github.com).
-- **[@vaguerant](https://github.com)** and **[@Ingunar](https://github.com)** — Original vWii hardware testing for `evWii`.
+- **[GaryOderNichts](https://github.com/GaryOderNichts)** — Original creator of [evWii](https://github.com/GaryOderNichts/evwii) and [OpenDMCUFirm](https://github.com/GaryOderNichts/OpenDMCUFirm).
+- **[Masana](https://github.com/Masana1)** — Creator of [evWii-mod](https://github.com/Masana1/full-rgb-tv-wiiu) (Full RGB & 240p integration).
+- **[Super64 (BatMANe-Super64)](https://github.com/BatMANe-Super64)** — `D1SCL` TV hardware scaler coefficient work in [QuickResolution](https://github.com/BatMANe-Super64/-QuickResolution).
+- **[@vaguerant](https://github.com/vaguerant)** and **[@Ingunar](https://github.com/Ingunar)** — Original vWii hardware testing for `evWii`.
 
 ## License
 
