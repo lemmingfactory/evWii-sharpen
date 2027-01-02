@@ -1,6 +1,6 @@
 # evWii-sharpen
 
-An Aroma plugin fork for Wii U that upgrades vWii video output with custom 4-tap D1SCL hardware scaling filters alongside 240p/288p progressive support.
+An Aroma plugin fork for Wii U that upgrades vWii video output with custom 4-tap D1SCL hardware scaling filters alongside 240p/288p progressive support.  It was designed so that people can set their Wii U at 1080p and leave it there, while adding better upscaling to the vWii output, replacing the soft look of Nintendo's default bilinear filter. 
 
 Built upon [GaryOderNichts](https://github.com/GaryOderNichts)'s [evWii](https://github.com/GaryOderNichts/evwii) & [OpenDMCUFirm](https://github.com/GaryOderNichts/OpenDMCUFirm), [Masana](https://github.com/Masana1)'s [evWii-mod](https://github.com/Masana1/full-rgb-tv-wiiu), and D1SCL scaler techniques from [Super64](https://github.com/BatMANe-Super64)'s [QuickResolution](https://github.com/BatMANe-Super64/-QuickResolution).
 
